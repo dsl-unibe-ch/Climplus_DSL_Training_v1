@@ -2,3 +2,5 @@
 .venv
 __pycache__
 .DS_Store
+LLM_Data_Processing/advanced/
+LLM_Data_Processing/beginner/data/
