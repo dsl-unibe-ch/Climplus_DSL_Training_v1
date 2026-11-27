@@ -1,6 +1,12 @@
 .env
+.cscs.env
 .venv
 __pycache__
 .DS_Store
-LLM_Data_Processing/advanced/
-LLM_Data_Processing/beginner/data/
+08_LLM_Data_Processing/advanced/outputs/
+08_LLM_Data_Processing/advanced/__pycache__
+08_LLM_Data_Processing/advanced/data/
+08_LLM_Data_Processing/beginner/data/
+08_LLM_Data_Processing/beginner/output/
+08_LLM_Data_Processing/beginner/__pycache__
+
