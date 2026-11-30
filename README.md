@@ -38,9 +38,9 @@ Numbered sessions have (or will have) a folder in this repository; the number is
 
 | Time | No. | Session | Folder |
 |---|---|---|---|
-| 09:00 – 10:15 | 05 | Python basics | |
+| 09:00 – 10:15 | 05 | Python basics | [`05_Python_Basics/`](05_Python_Basics/) |
 | 10:15 – 10:45 | | *break* | |
-| 10:45 – 12:00 | 06 | NumPy, pandas | |
+| 10:45 – 12:00 | 06 | NumPy, pandas | [`06_NumPy_pandas/`](06_NumPy_pandas/) |
 | 12:00 – 13:00 | | *lunch* | |
 | 13:00 – 14:15 | 07 | Images, time series, and graphs | |
 | 14:15 – 14:45 | | *break* | |
