@@ -37,7 +37,10 @@ def fetch_daily(url: str, params: dict, prefix: str, columns: list[str]) -> tupl
         df = pd.read_csv(path)
         if set(columns) <= set(df.columns) and df["date"].min() <= start and df["date"].max() >= end:
             df = df.loc[(df["date"] >= start) & (df["date"] <= end), ["date", *columns]]
-            return df, {**meta.get(path.name, {}), "copy": "pre-downloaded (offline_data/)"}
+            info = dict(meta.get(path.name, {}))
+            if "units" in info:   # only the requested columns, as a live download would report
+                info["units"] = {k: v for k, v in info["units"].items() if k in ("time", *columns)}
+            return df, {**info, "copy": "pre-downloaded (offline_data/)"}
 
     require_online(f"{prefix.rstrip('_')} from {start} to {end}")
     r = requests.get(url, params=params, timeout=60)

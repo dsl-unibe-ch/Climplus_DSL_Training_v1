@@ -39,7 +39,7 @@ Numbered sessions have (or will have) a folder in this repository; the number is
 | 12:00 – 13:00 | | *lunch* | | |
 | 13:00 – 14:15 | 07 | Images, time series, and graphs | [`07_Data_types/`](07_Data_types/) | [PDF](07_Data_types/07_slides.pdf) |
 | 14:15 – 14:45 | | *break* | | |
-| 14:45 – 15:45 | 08 | LLM-based data processing, beginner | [`08_LLM_Data_Processing/beginner/`](08_LLM_Data_Processing/beginner/) | |
+| 14:45 – 15:45 | 08 | LLM-based data processing, beginner | [`08_LLM_Data_Processing/beginner/`](08_LLM_Data_Processing/beginner/) | [PDF](08_LLM_Data_Processing/beginner/LLM-based%20data%20processing_Beginner.pdf) |
 | 15:45 – 16:00 | | Q&A and closing session | | |
 | | | | | |
 | **Day 2, 2 December** | | **Programming and data processing**<br><ins>experienced track</ins> | | |
@@ -47,7 +47,7 @@ Numbered sessions have (or will have) a folder in this repository; the number is
 | 10:15 – 10:45 | | *break* | | |
 | 10:45 – 12:00 | 10 | Data formats, NetCDF, HDF5, Zarr | [`10_Climate_data_formats/`](10_Climate_data_formats/) | [PDF](10_Climate_data_formats/10_slides.pdf) |
 | 12:00 – 13:00 | | *lunch* | | |
-| 13:00 – 14:15 | 08 | LLM-based data processing, advanced | [`08_LLM_Data_Processing/`](08_LLM_Data_Processing/) | |
+| 13:00 – 14:15 | 08 | LLM-based data processing, advanced | [`08_LLM_Data_Processing/advanced/`](08_LLM_Data_Processing/advanced/) | [PDF](08_LLM_Data_Processing/advanced/LLM-based%20data%20processing_Advanced.pdf) |
 | 14:15 – 14:45 | | *break* | | |
 | 14:45 – 16:00 | | Q&A and closing session | | |
 
