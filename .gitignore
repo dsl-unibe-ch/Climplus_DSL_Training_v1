@@ -10,5 +10,6 @@ __pycache__
 08_LLM_Data_Processing/beginner/output/
 08_LLM_Data_Processing/beginner/__pycache__
 08_LLM_Data_Processing/beginner/Data Processing with LLMs Facilitator.ipynb
-
-08_LLM_Data_Processing/beginner/local_data/*.pdf
+08_LLM_Data_Processing/advanced/LLM Agents for Climate Data Facilitator.ipynb
+08_LLM_Data_Processing/beginner/offline_data/*.pdf
+08_LLM_Data_Processing/advanced/hot_days_bern.png

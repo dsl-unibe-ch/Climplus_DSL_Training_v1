@@ -1,7 +1,7 @@
 # Pre-downloaded data: licences and attribution
 
 This notice covers the data files in this folder. They are copies of open data, downloaded with
-`../download_local_data.py` so that the session does not depend on live API calls. It does **not**
+`../download_offline_data.py` so that the session does not depend on live API calls. It does **not**
 cover the repository code, notebooks or slides.
 
 Downloaded on **2026-11-30**. The linked licences and terms govern; this notice summarises them.
@@ -52,17 +52,6 @@ Original files: `https://data.geo.admin.ch/ch.meteoschweiz.ogd-smn/<station>/ogd
 Changes: cut to the columns `station_abbr`, `reference_timestamp`, `tre200dx`, `tre200dn`,
 `tre200d0`, `rre150d0` and to the period from 1991-01-01. MeteoSwiss does not endorse this
 repository and gives no guarantee of correctness or completeness.
-
-## PANGAEA dataset (CC BY 4.0)
-
-SPDX-License-Identifier: CC-BY-4.0
-
-File: `pangaea_930153.csv`
-
-> Fischer, A; Markl, G; Kuhn, M: Glacier mass balance Ochsentaler Glacier 1990 to 1998.
-> PANGAEA, https://doi.org/10.1594/PANGAEA.930153
-
-Changes: data table only, without the metadata header.
 
 ## US government data (public domain, citation requested)
 
