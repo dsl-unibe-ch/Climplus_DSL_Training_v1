@@ -19,46 +19,37 @@ Climplus_DSL_Training_v1/
 
 Numbered sessions have (or will have) a folder in this repository; the number is the start of the folder name.
 
-#### Day 1, 1 December: best practice and foundations
-
-| Time | No. | Session | Folder |
-|---|---|---|---|
-| 09:00 – 09:15 | | Intro session | |
-| 09:15 – 10:15 | | Workshop on science integrity / FAIR principles | |
-| 10:15 – 10:45 | | *break* | |
-| 10:45 – 12:00 | 01 | Workflow management, Git, AI-assisted workflows | [`01_Workflow_Git_AI/`](01_Workflow_Git_AI/) |
-| 12:00 – 13:00 | | *lunch* | |
-| 13:00 – 14:00 | 02 | Workshop on dataset types and sources | |
-| 14:00 – 15:00 | 03 | Computational research tools: GPUStack, OnDemand, TextLab | [`03_Computational_Research_Tools/`](03_Computational_Research_Tools/) |
-| 15:00 – 15:30 | | *break* | |
-| 15:30 – 17:00 | 04 | HPC hands-on | [`04_HPC/`](04_HPC/) |
-
-#### Day 2, 2 December: programming and data processing (two parallel tracks)
-
-**Beginner track**
-
-| Time | No. | Session | Folder |
-|---|---|---|---|
-| 09:00 – 10:15 | 05 | Python basics | [`05_Python_Basics/`](05_Python_Basics/) |
-| 10:15 – 10:45 | | *break* | |
-| 10:45 – 12:00 | 06 | NumPy, pandas | [`06_NumPy_pandas/`](06_NumPy_pandas/) |
-| 12:00 – 13:00 | | *lunch* | |
-| 13:00 – 14:15 | 07 | Images, time series, and graphs | |
-| 14:15 – 14:45 | | *break* | |
-| 14:45 – 15:45 | 08 | LLM-based data processing, beginner | [`08_LLM_Data_Processing/beginner/`](08_LLM_Data_Processing/beginner/) |
-| 15:45 – 16:00 | | Q&A and closing session | |
-
-**Experienced track**
-
-| Time | No. | Session | Folder |
-|---|---|---|---|
-| 09:00 – 10:15 | 09 | Recap: Python basics, NumPy, pandas, images, time series, and graphs | |
-| 10:15 – 10:45 | | *break* | |
-| 10:45 – 12:00 | 10 | Data formats, NetCDF, HDF5, Zarr | |
-| 12:00 – 13:00 | | *lunch* | |
-| 13:00 – 14:15 | 08 | LLM-based data processing, advanced | [`08_LLM_Data_Processing/`](08_LLM_Data_Processing/) |
-| 14:15 – 14:45 | | *break* | |
-| 14:45 – 16:00 | | Q&A and closing session | |
+| Time | No. | Session | Folder | Slides |
+|---|---|---|---|---|
+| **Day 1, 1 December** | | **Best practice and foundations**<br><ins>beginner and experienced</ins> | | |
+| 09:00 – 09:15 | | Intro session | | |
+| 09:15 – 10:15 | | Workshop on science integrity / FAIR principles | | |
+| 10:15 – 10:45 | | *break* | | |
+| 10:45 – 12:00 | 01 | Workflow management, Git, AI-assisted workflows | [`01_Workflow_Git_AI/`](01_Workflow_Git_AI/) | |
+| 12:00 – 13:00 | | *lunch* | | |
+| 13:00 – 14:00 | 02 | Workshop on dataset types and sources | | |
+| 14:00 – 15:00 | 03 | Computational research tools: GPUStack, OnDemand, TextLab | [`03_Computational_Research_Tools/`](03_Computational_Research_Tools/) | |
+| 15:00 – 15:30 | | *break* | | |
+| 15:30 – 17:00 | 04 | HPC hands-on | [`04_HPC/`](04_HPC/) | |
+| | | | | |
+| **Day 2, 2 December** | | **Programming and data processing**<br><ins>beginner track</ins> | | |
+| 09:00 – 10:15 | 05 | Python basics | [`05_Python_Basics/`](05_Python_Basics/) | |
+| 10:15 – 10:45 | | *break* | | |
+| 10:45 – 12:00 | 06 | NumPy, pandas | [`06_NumPy_pandas/`](06_NumPy_pandas/) | |
+| 12:00 – 13:00 | | *lunch* | | |
+| 13:00 – 14:15 | 07 | Images, time series, and graphs | [`07_Data_types/`](07_Data_types/) | [PDF](07_Data_types/07_slides.pdf) |
+| 14:15 – 14:45 | | *break* | | |
+| 14:45 – 15:45 | 08 | LLM-based data processing, beginner | [`08_LLM_Data_Processing/beginner/`](08_LLM_Data_Processing/beginner/) | |
+| 15:45 – 16:00 | | Q&A and closing session | | |
+| | | | | |
+| **Day 2, 2 December** | | **Programming and data processing**<br><ins>experienced track</ins> | | |
+| 09:00 – 10:15 | 09 | Recap: Python basics, NumPy, pandas, images, time series, and graphs | [Python basics](05_Python_Basics/python_basics.ipynb), [NumPy and pandas](06_NumPy_pandas/numpy_pandas.ipynb), [images, time series, and graphs](07_Data_types/07_data_types.ipynb) | |
+| 10:15 – 10:45 | | *break* | | |
+| 10:45 – 12:00 | 10 | Data formats, NetCDF, HDF5, Zarr | [`10_Climate_data_formats/`](10_Climate_data_formats/) | [PDF](10_Climate_data_formats/10_slides.pdf) |
+| 12:00 – 13:00 | | *lunch* | | |
+| 13:00 – 14:15 | 08 | LLM-based data processing, advanced | [`08_LLM_Data_Processing/`](08_LLM_Data_Processing/) | |
+| 14:15 – 14:45 | | *break* | | |
+| 14:45 – 16:00 | | Q&A and closing session | | |
 
 - **Session folders** are self-contained: you can work through a session without needing files from other sessions.
 - **Dependencies** are shared across sessions and managed from the repository root. If you are setting up a standalone `clim-course` folder for the Day 1 exercises, follow the [Day 1 setup guide](01_Workflow_Git_AI/SETUP.md), which uses the same project files.
