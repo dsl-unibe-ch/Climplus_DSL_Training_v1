@@ -6,6 +6,9 @@ The agent can only do what these functions do. Each function:
   - saves the full data to data/ so you (or generated code) can work with it.
 
 All sources are open and need no account or API key.
+
+Offline by default: the tools read from local_data/ (committed to the repo), so a room full of
+people does not hit the APIs' rate limits. Set tools.ONLINE = True to download anything else live.
 """
 import json
 from pathlib import Path
@@ -16,6 +19,8 @@ import requests
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data"
 DATA.mkdir(exist_ok=True)
+LOCAL = ROOT / "local_data"   # pre-downloaded copies, refreshed with download_local_data.py
+ONLINE = False                 # True: download what local_data/ does not cover
 
 ERA5_VARIABLES = [
     "temperature_2m_max", "temperature_2m_min", "temperature_2m_mean",
@@ -53,6 +58,34 @@ def save_and_summarise(df: pd.DataFrame, filename: str, source: str, **info) -> 
     return json.dumps(summary, ensure_ascii=False, default=str)
 
 
+def find_local(filename: str, prefix: str | None = None, columns: list[str] = (),
+               start_date: str | None = None, end_date: str | None = None) -> pd.DataFrame | None:
+    """Look in local_data/ for <filename>, or any <prefix>*.csv with the columns and dates asked for."""
+    candidates = [LOCAL / filename] + (sorted(LOCAL.glob(f"{prefix}*.csv")) if prefix else [])
+    for path in candidates:
+        if not path.exists():
+            continue
+        df = pd.read_csv(path)
+        if not set(columns) <= set(df.columns):
+            continue
+        if start_date:
+            if df["date"].min() > start_date or df["date"].max() < end_date:
+                continue
+            df = df[(df["date"] >= start_date) & (df["date"] <= end_date)]
+        if columns:
+            df = df[["date", *columns]] if "date" in df else df[list(columns)]
+        return df
+    return None
+
+
+def require_online(what: str) -> None:
+    """Stop with a helpful message if we are offline and local_data/ has no copy."""
+    if not ONLINE:
+        available = sorted(p.name for p in LOCAL.glob("*.csv"))
+        raise RuntimeError(f"{what} is not in the local data and live downloads are off "
+                           f"(tools.ONLINE = False). Local files: {available}")
+
+
 def load(filename: str) -> pd.DataFrame:
     """Load a CSV that a tool saved in data/ (filename only, no folders)."""
     path = DATA / Path(filename).name
@@ -73,6 +106,12 @@ def geocode(place: str) -> str:
     Args:
         place: Name of the place, e.g. "Bern" or "Jungfraujoch".
     """
+    local = json.loads((LOCAL / "geocode.json").read_text(encoding="utf-8"))
+    if place.strip().lower() in local:
+        return json.dumps([local[place.strip().lower()]], ensure_ascii=False)
+    if not ONLINE:
+        raise RuntimeError(f"{place!r} is not in the local data and live downloads are off "
+                           f"(tools.ONLINE = False). Known places: {sorted(local)}")
     data = get_json("https://geocoding-api.open-meteo.com/v1/search",
                     {"name": place, "count": 3, "language": "en"})
     if not data.get("results"):
@@ -99,6 +138,12 @@ def get_daily_weather(latitude: float, longitude: float, start_date: str, end_da
     if unknown:
         raise ValueError(f"Unknown variables {sorted(unknown)}. Choose from {ERA5_VARIABLES}.")
     filename = f"era5_{latitude:.2f}_{longitude:.2f}_{start_date}_{end_date}_{'-'.join(sorted(variables))}.csv"
+    source = "ERA5 reanalysis via Open-Meteo (CC BY 4.0)"
+    local = find_local(filename, prefix=f"era5_{latitude:.2f}_{longitude:.2f}_",
+                       columns=variables, start_date=start_date, end_date=end_date)
+    if local is not None:
+        return save_and_summarise(local, filename, source=f"{source} [local copy]")
+    require_online(f"ERA5 at {latitude:.2f}, {longitude:.2f} for {start_date} to {end_date}")
     data = get_json("https://archive-api.open-meteo.com/v1/archive", {
         "latitude": latitude, "longitude": longitude,
         "start_date": start_date, "end_date": end_date,
@@ -106,7 +151,7 @@ def get_daily_weather(latitude: float, longitude: float, start_date: str, end_da
     })
     df = pd.DataFrame(data["daily"]).rename(columns={"time": "date"})
     return save_and_summarise(
-        df, filename, source="ERA5 reanalysis via Open-Meteo (CC BY 4.0)",
+        df, filename, source=source,
         units=data["daily_units"],
         grid_cell={"latitude": data["latitude"], "longitude": data["longitude"],
                    "elevation_m": data["elevation"]},

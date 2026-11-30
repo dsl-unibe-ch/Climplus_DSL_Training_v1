@@ -1,0 +1,72 @@
+{
+ "era5_46.95_7.45_1991-01-01_2025-12-31_precipitation_sum-temperature_2m_max-temperature_2m_mean-temperature_2m_min.csv": {
+  "units": {
+   "time": "iso8601",
+   "precipitation_sum": "mm",
+   "temperature_2m_max": "°C",
+   "temperature_2m_mean": "°C",
+   "temperature_2m_min": "°C"
+  },
+  "grid_cell": {
+   "latitude": 47.0,
+   "longitude": 7.5,
+   "elevation_m": 554.0
+  }
+ },
+ "era5_46.20_6.15_1991-01-01_2025-12-31_precipitation_sum-temperature_2m_max-temperature_2m_mean-temperature_2m_min.csv": {
+  "units": {
+   "time": "iso8601",
+   "precipitation_sum": "mm",
+   "temperature_2m_max": "°C",
+   "temperature_2m_mean": "°C",
+   "temperature_2m_min": "°C"
+  },
+  "grid_cell": {
+   "latitude": 46.25,
+   "longitude": 6.25,
+   "elevation_m": 405.0
+  }
+ },
+ "era5_46.01_8.96_1991-01-01_2025-12-31_precipitation_sum-temperature_2m_max-temperature_2m_mean-temperature_2m_min.csv": {
+  "units": {
+   "time": "iso8601",
+   "precipitation_sum": "mm",
+   "temperature_2m_max": "°C",
+   "temperature_2m_mean": "°C",
+   "temperature_2m_min": "°C"
+  },
+  "grid_cell": {
+   "latitude": 46.0,
+   "longitude": 9.0,
+   "elevation_m": 282.0
+  }
+ },
+ "era5_47.37_8.55_1991-01-01_2025-12-31_precipitation_sum-temperature_2m_max-temperature_2m_mean-temperature_2m_min.csv": {
+  "units": {
+   "time": "iso8601",
+   "precipitation_sum": "mm",
+   "temperature_2m_max": "°C",
+   "temperature_2m_mean": "°C",
+   "temperature_2m_min": "°C"
+  },
+  "grid_cell": {
+   "latitude": 47.25,
+   "longitude": 8.5,
+   "elevation_m": 442.0
+  }
+ },
+ "era5_46.55_7.98_1991-01-01_2025-12-31_precipitation_sum-temperature_2m_max-temperature_2m_mean-temperature_2m_min.csv": {
+  "units": {
+   "time": "iso8601",
+   "precipitation_sum": "mm",
+   "temperature_2m_max": "°C",
+   "temperature_2m_mean": "°C",
+   "temperature_2m_min": "°C"
+  },
+  "grid_cell": {
+   "latitude": 46.5,
+   "longitude": 8.0,
+   "elevation_m": 3449.0
+  }
+ }
+}

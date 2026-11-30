@@ -1,0 +1,66 @@
+{
+ "bern": {
+  "name": "Bern",
+  "country": "Switzerland",
+  "admin1": "Canton of Bern",
+  "latitude": 46.94809,
+  "longitude": 7.44744,
+  "elevation": 549.0
+ },
+ "geneva": {
+  "name": "Geneva",
+  "country": "Switzerland",
+  "admin1": "Canton of Geneva",
+  "latitude": 46.20222,
+  "longitude": 6.14569,
+  "elevation": 400.0
+ },
+ "lugano": {
+  "name": "Lugano",
+  "country": "Switzerland",
+  "admin1": "Canton Ticino",
+  "latitude": 46.01008,
+  "longitude": 8.96004,
+  "elevation": 284.0
+ },
+ "zurich": {
+  "name": "Zurich",
+  "country": "Switzerland",
+  "admin1": "Canton of Zurich",
+  "latitude": 47.36667,
+  "longitude": 8.55,
+  "elevation": 429.0
+ },
+ "jungfraujoch": {
+  "name": "Jungfraujoch",
+  "country": "Switzerland",
+  "admin1": "Canton of Bern",
+  "latitude": 46.54776,
+  "longitude": 7.97881,
+  "elevation": 3465.0
+ },
+ "basel": {
+  "name": "Basel",
+  "country": "Switzerland",
+  "admin1": "Canton of Basel-City",
+  "latitude": 47.55839,
+  "longitude": 7.57327,
+  "elevation": 279.0
+ },
+ "davos": {
+  "name": "Davos",
+  "country": "Switzerland",
+  "admin1": "Grisons",
+  "latitude": 46.80429,
+  "longitude": 9.83723,
+  "elevation": 1560.0
+ },
+ "sion": {
+  "name": "Sion",
+  "country": "France",
+  "admin1": "Occitanie",
+  "latitude": 43.73916,
+  "longitude": 0.0087,
+  "elevation": 148.0
+ }
+}

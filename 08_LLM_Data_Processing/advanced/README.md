@@ -10,6 +10,8 @@ Start with the notebook: **`LLM Agents for Climate Data.ipynb`**.
 | `tools.py` | Core tools: `geocode`, `get_daily_weather` (ERA5), `count_days_above`, `yearly_statistic`, plus helpers for writing your own |
 | `agent.py` | The whole agent: tool descriptions from docstrings + the loop (~60 lines). Also usable from the terminal |
 | `solutions.py` | More tools (solutions for Exercise 1): CMIP6 projections, MeteoSwiss stations, CO₂, GISTEMP, GloFAS river discharge, PANGAEA search and download |
+| `local_data/` | Pre-downloaded data the tools read by default (no API calls during the session) |
+| `download_local_data.py` | Instructor script: refreshes `local_data/` (needs internet) |
 
 ## Setup
 
@@ -24,7 +26,7 @@ python agent.py "How many hot days did Bern have each year from 2015 to 2024?"
 
 ## Data sources
 
-All open: no account or API key needed. Downloaded tables are saved in `data/`.
+All open: no account or API key needed. The tools work **offline by default**: they read pre-downloaded copies from `local_data/` (committed to the repo: ERA5 1991–2025 for Bern, Geneva, Lugano, Zurich and Jungfraujoch, CMIP6 and GloFAS for Bern, five MeteoSwiss stations, CO₂, GISTEMP, one PANGAEA dataset). Requests outside that coverage return an error unless you set `tools.ONLINE = True` to download live. Tables the tools produce are saved in `data/`.
 
 | Source | Used for | Licence / notes |
 |---|---|---|
@@ -37,7 +39,7 @@ All open: no account or API key needed. Downloaded tables are saved in `data/`.
 | [NASA GISTEMP v4](https://data.giss.nasa.gov/gistemp/) | Global temperature anomaly | Public domain |
 | [PANGAEA](https://www.pangaea.de/) | Search and download published datasets | Per dataset; most CC BY, some need a login |
 
-Open-Meteo limits requests per IP address. Tools cache nothing except the MeteoSwiss station files, so in a large class avoid re-running long downloads in a loop.
+Open-Meteo limits requests per IP address, and a classroom shares one IP: a few multi-decade requests are enough to hit the limit. That is why live downloads are off by default. Instructors: refresh `local_data/` before the course with `uv run python download_local_data.py` (delete `local_data/` first to re-download everything).
 
 Not used: [C2SM datasets](https://c2sm.github.io/datasets/) need institutional access. If you have it, wrap your data in a tool (see the take-home part of the notebook). [OpenAlex](https://openalex.org/) (literature search) now needs a free API key for more than a few requests per network, so it is a good take-home tool to add yourself.
 
