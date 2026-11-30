@@ -1,0 +1,60 @@
+{
+  "directed": true,
+  "multigraph": false,
+  "graph": {
+    "title": "New (fictional) decisions to add to the network",
+    "note": "Fully fictional decisions and links, for the S1 graph exercise.",
+    "edge_meaning": "source cites target",
+    "licence": "CC0"
+  },
+  "nodes": [
+    {
+      "id": "Hypothetical Case X",
+      "year": 2025,
+      "level": "national",
+      "country": "CH"
+    },
+    {
+      "id": "Hypothetical Case Y",
+      "year": 2025,
+      "level": "international",
+      "country": "FR"
+    },
+    {
+      "id": "Hypothetical Case Z",
+      "year": 2026,
+      "level": "national",
+      "country": "DE"
+    }
+  ],
+  "links": [
+    {
+      "source": "Hypothetical Case X",
+      "target": "Klimaseniorinnen"
+    },
+    {
+      "source": "Hypothetical Case X",
+      "target": "Urgenda"
+    },
+    {
+      "source": "Hypothetical Case Y",
+      "target": "Klimaseniorinnen"
+    },
+    {
+      "source": "Hypothetical Case Y",
+      "target": "Duarte Agostinho"
+    },
+    {
+      "source": "Hypothetical Case Z",
+      "target": "Klimaseniorinnen"
+    },
+    {
+      "source": "Hypothetical Case Z",
+      "target": "Neubauer"
+    },
+    {
+      "source": "Hypothetical Case Z",
+      "target": "Hypothetical Case X"
+    }
+  ]
+}

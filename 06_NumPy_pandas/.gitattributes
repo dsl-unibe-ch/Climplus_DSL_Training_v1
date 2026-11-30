@@ -1,0 +1,2 @@
+# Store the data files byte for byte (Latin-1 and empty files are part of the exercise).
+data/** -text

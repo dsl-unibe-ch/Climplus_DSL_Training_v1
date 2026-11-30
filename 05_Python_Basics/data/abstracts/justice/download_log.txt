@@ -1,0 +1,13 @@
+2026-11-20 14:00:00 GET https://api.openalex.org/works/W4313898700 200
+2026-11-20 14:01:07 GET https://api.openalex.org/works/W3176957609 200
+2026-11-20 14:02:14 GET https://api.openalex.org/works/W4311848537 200
+2026-11-20 14:03:21 GET https://api.openalex.org/works/W2982355665 200
+2026-11-20 14:04:28 GET https://api.openalex.org/works/W4280614712 200
+2026-11-20 14:05:35 GET https://api.openalex.org/works/W4411295582 200
+2026-11-20 14:06:42 GET https://api.openalex.org/works/W4391107550 200
+2026-11-20 14:07:31 GET https://api.openalex.org/works/W3009086573 429 Too Many Requests
+2026-11-20 14:07:49 GET https://api.openalex.org/works/W2963953473 200
+2026-11-20 14:08:56 GET https://api.openalex.org/works/W4405591181 200
+2026-11-20 14:09:03 GET https://api.openalex.org/works/W4413376906 200
+2026-11-20 14:10:10 GET https://api.openalex.org/works/W4386791084 200
+2026-11-20 14:11:17 GET https://api.openalex.org/works/W7114996712 200

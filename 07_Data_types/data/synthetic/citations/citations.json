@@ -1,0 +1,130 @@
+{
+  "directed": true,
+  "multigraph": false,
+  "graph": {
+    "title": "Synthetic citation network of climate-litigation decisions",
+    "note": "Case names are real, citation LINKS ARE SYNTHETIC (for teaching only). Planned replacement: citations extracted with TextLab (see data/README.md).",
+    "edge_meaning": "source cites target",
+    "licence": "CC0"
+  },
+  "nodes": [
+    {
+      "id": "Urgenda",
+      "year": 2019,
+      "level": "national",
+      "country": "NL"
+    },
+    {
+      "id": "Klimaseniorinnen",
+      "year": 2024,
+      "level": "international",
+      "country": "CH"
+    },
+    {
+      "id": "Neubauer",
+      "year": 2021,
+      "level": "national",
+      "country": "DE"
+    },
+    {
+      "id": "Juliana",
+      "year": 2020,
+      "level": "national",
+      "country": "US"
+    },
+    {
+      "id": "Leghari",
+      "year": 2015,
+      "level": "national",
+      "country": "PK"
+    },
+    {
+      "id": "Sharma",
+      "year": 2021,
+      "level": "national",
+      "country": "AU"
+    },
+    {
+      "id": "Milieudefensie",
+      "year": 2021,
+      "level": "national",
+      "country": "NL"
+    },
+    {
+      "id": "Greenpeace Nordic",
+      "year": 2020,
+      "level": "national",
+      "country": "NO"
+    },
+    {
+      "id": "Duarte Agostinho",
+      "year": 2024,
+      "level": "international",
+      "country": "PT"
+    },
+    {
+      "id": "Held",
+      "year": 2023,
+      "level": "national",
+      "country": "US"
+    }
+  ],
+  "links": [
+    {
+      "source": "Urgenda",
+      "target": "Leghari"
+    },
+    {
+      "source": "Neubauer",
+      "target": "Urgenda"
+    },
+    {
+      "source": "Neubauer",
+      "target": "Leghari"
+    },
+    {
+      "source": "Juliana",
+      "target": "Urgenda"
+    },
+    {
+      "source": "Sharma",
+      "target": "Urgenda"
+    },
+    {
+      "source": "Sharma",
+      "target": "Juliana"
+    },
+    {
+      "source": "Milieudefensie",
+      "target": "Urgenda"
+    },
+    {
+      "source": "Greenpeace Nordic",
+      "target": "Urgenda"
+    },
+    {
+      "source": "Klimaseniorinnen",
+      "target": "Urgenda"
+    },
+    {
+      "source": "Klimaseniorinnen",
+      "target": "Neubauer"
+    },
+    {
+      "source": "Klimaseniorinnen",
+      "target": "Greenpeace Nordic"
+    },
+    {
+      "source": "Duarte Agostinho",
+      "target": "Klimaseniorinnen"
+    },
+    {
+      "source": "Held",
+      "target": "Juliana"
+    },
+    {
+      "source": "Held",
+      "target": "Neubauer"
+    }
+  ]
+}
