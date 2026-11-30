@@ -1,0 +1,24 @@
+{
+  "title": "Climate Policy Database",
+  "file": "ClimatePolicyDatabase_v2025.csv",
+  "doi": "10.5281/zenodo.19682932",
+  "publication_date": "2026-04-21",
+  "licence": "cc-by-4.0",
+  "creators": [
+    "NewClimate Institute",
+    "Wageningen University and Research",
+    "PBL Netherlands Environmental Assessment Agency"
+  ],
+  "columns": [
+    "policy_id",
+    "country_iso",
+    "country",
+    "jurisdiction",
+    "policy_name",
+    "decision_date",
+    "policy_status",
+    "sector",
+    "policy_instrument",
+    "policy_objective"
+  ]
+}

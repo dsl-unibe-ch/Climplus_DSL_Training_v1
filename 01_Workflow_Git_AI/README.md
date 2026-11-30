@@ -4,18 +4,9 @@ CLIM+ Training, Day 1, 10:45–12:00 · Data Science Lab, University of Bern
 
 ## Getting started
 
-Setup instructions: [`SETUP.md`](SETUP.md). The course folder is created with:
-
-```powershell
-mkdir clim-course
-cd clim-course
-curl.exe -LO https://raw.githubusercontent.com/dsl-unibe-ch/Climplus_DSL_Training_v1/main/01_Workflow_Git_AI/pyproject.toml
-curl.exe -LO https://raw.githubusercontent.com/dsl-unibe-ch/Climplus_DSL_Training_v1/main/01_Workflow_Git_AI/uv.lock
-uv sync
-```
-
-This session uses its own `pyproject.toml` and `uv.lock`, not the repository's
-`requirements.txt`.
+Follow [`SETUP.md`](SETUP.md) to create the `clim-course` folder and install
+the shared environment from the repository's [`pyproject.toml`](../pyproject.toml)
+and [`uv.lock`](../uv.lock).
 
 ## Report what your agent said
 

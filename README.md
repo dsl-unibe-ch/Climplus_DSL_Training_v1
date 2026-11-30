@@ -9,8 +9,9 @@ Climplus_DSL_Training_v1/
 ├── NN_<Session Name>/         # one folder per training session, NN = place in the programme
 │   ├── *.ipynb                # notebook(s) for the session
 │   └── data/                  # session-specific data files (if any)
-├── requirements.txt           # shared Python dependencies for all sessions
-├── .env.example.              # example environment file
+├── pyproject.toml             # shared Python version and dependencies
+├── uv.lock                    # locked dependency versions
+├── .env.example               # example environment file
 └── README.md                  # this file
 ```
 
@@ -60,19 +61,17 @@ Numbered sessions have (or will have) a folder in this repository; the number is
 | 14:45 – 16:00 | | Q&A and closing session | |
 
 - **Session folders** are self-contained: you can work through a session without needing files from other sessions.
-- **Dependencies** are shared across all sessions and installed once from `requirements.txt` (see setup below). Exception: `01_Workflow_Git_AI/` uses its own `pyproject.toml` and `uv.lock` (see its `SETUP.md`); session 04 runs in the same environment.
+- **Dependencies** are shared across sessions and managed from the repository root. If you are setting up a standalone `clim-course` folder for the Day 1 exercises, follow the [Day 1 setup guide](01_Workflow_Git_AI/SETUP.md), which uses the same project files.
 
 ## Local Environment Setup
 
-This project uses [uv](https://docs.astral.sh/uv/) to manage the Python environment, with dependencies pinned in `requirements.txt`.
-
-Follow the instructions for your operating system.
+This project uses [uv](https://docs.astral.sh/uv/) to manage its Python 3.13 environment. [`pyproject.toml`](pyproject.toml) declares the Python requirement and dependencies; [`uv.lock`](uv.lock) records the exact package versions.
 
 ---
 
-### macOS / Linux
+### 1. Install uv
 
-#### 1. Install uv
+#### macOS / Linux
 
 ```bash
 curl -LsSf https://astral.sh/uv/install.sh | sh
@@ -84,49 +83,7 @@ Alternatively, with Homebrew (macOS):
 brew install uv
 ```
 
-Verify the installation:
-
-```bash
-uv --version
-```
-
-#### 2. Create a virtual environment
-
-From the project root:
-
-```bash
-uv venv
-```
-
-This creates a virtual environment in `.venv/`. To use a specific Python version:
-
-```bash
-uv venv --python 3.14
-```
-
-#### 3. Activate the environment
-
-```bash
-source .venv/bin/activate
-```
-
-#### 4. Install dependencies from requirements.txt
-
-```bash
-uv pip install -r requirements.txt
-```
-
-#### 5. Verify
-
-```bash
-uv pip list
-```
-
----
-
-### Windows
-
-#### 1. Install uv
+#### Windows
 
 In PowerShell:
 
@@ -134,50 +91,24 @@ In PowerShell:
 powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
 ```
 
-Verify the installation:
+On either platform, open a new terminal and verify the installation:
 
 ```powershell
 uv --version
 ```
 
-#### 2. Create a virtual environment
+### 2. Set up the environment
 
-From the project root:
+From the repository root, run:
 
-```powershell
-uv venv
+```sh
+uv sync
+uv run python --version
 ```
 
-This creates a virtual environment in `.venv\`. To use a specific Python version:
+`uv sync` finds or downloads Python 3.13, creates `.venv` in the repository root, and installs the versions recorded in `uv.lock`. The version check should report Python 3.13.x. This one `.venv` serves every session: no activation is needed when running commands with `uv run`, and in VS Code you select `.venv` as the notebook kernel.
 
-```powershell
-uv venv --python 3.12
-```
-
-#### 3. Activate the environment
-
-```powershell
-.venv\Scripts\Activate.ps1
-```
-
-If activation is blocked by the execution policy, run this first:
-
-```powershell
-Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
-```
-
-#### 4. Install dependencies from requirements.txt
-
-```powershell
-uv pip install -r requirements.txt
-```
-
-#### 5. Verify
-
-```powershell
-uv pip list
-```
-
+The optional `whisper` dependency group is only needed for the [HPC laptop exercise](04_HPC/LAPTOP_EXERCISE.md). The exercise commands install it on demand with `uv run --group whisper`.
 ---
 
 ### Environment File

@@ -131,13 +131,13 @@ environments), for example `C:\Users\<you>\clim-course` or `~/clim-course`.
 ```powershell
 mkdir clim-course
 cd clim-course
-curl.exe -LO https://raw.githubusercontent.com/dsl-unibe-ch/Climplus_DSL_Training_v1/main/01_Workflow_Git_AI/pyproject.toml
-curl.exe -LO https://raw.githubusercontent.com/dsl-unibe-ch/Climplus_DSL_Training_v1/main/01_Workflow_Git_AI/uv.lock
+curl.exe -fLO https://raw.githubusercontent.com/dsl-unibe-ch/Climplus_DSL_Training_v1/main/pyproject.toml
+curl.exe -fLO https://raw.githubusercontent.com/dsl-unibe-ch/Climplus_DSL_Training_v1/main/uv.lock
 uv sync
 ```
 
-(macOS/Linux: `curl` instead of `curl.exe`.) `uv sync` downloads Python and the
-packages into a `.venv` folder inside `clim-course`. Then open the folder in
+(macOS/Linux: `curl` instead of `curl.exe`.) `uv sync` finds or downloads Python 3.13
+and installs the packages from `uv.lock` into a `.venv` folder inside `clim-course`. Then open the folder in
 VS Code: **File → Open Folder…**.
 
 ---
@@ -150,4 +150,4 @@ VS Code: **File → Open Folder…**.
 | `401 Unauthorized` | The key is wrong or has a space/line break in it. Paste it again. |
 | Model not in the list | Check the JSON was saved, then reload VS Code (`Developer: Reload Window`). |
 | Model answers but never runs commands | Make sure the chat mode is **Agent**, not Ask. |
-| `uv sync` says no `pyproject.toml` | You are in the wrong folder: `cd clim-course` first. |
+| `uv sync` says no `pyproject.toml` | You are in the wrong folder: `cd clim-course` first, and check that both downloads succeeded. |

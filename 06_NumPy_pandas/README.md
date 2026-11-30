@@ -3,7 +3,7 @@
 Day 2, beginner track, 10:45–12:00.
 
 Open `numpy_pandas.ipynb` in VS Code and pick the repository's `.venv` as the kernel (top
-right). The environment is the shared one from the root README (`requirements.txt`).
+right). Follow the [shared environment setup](../README.md#local-environment-setup) if needed.
 
 | file | what |
 |---|---|

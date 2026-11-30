@@ -1,0 +1,47 @@
+[project]
+name = "NCCR_CLIM_Plus_Training_2026.12"
+version = "0.1.0"
+description = "NCCR CLIM+ Training session for Young Scholars 2026, Data Science Lab, University of Bern."
+readme = "README.md"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "dask[array]>=2026.8.0",
+    "gcsfs>=2026.10.1",
+    "h5netcdf>=1.8.3",
+    "h5py>=3.16.0",
+    "hdbscan>=0.8.44",
+    "healpix>=2025.1",
+    "icechunk>=2.3.1",
+    "ipykernel>=7.4.0",
+    "jupyterlab>=4.6.6",
+    "matplotlib>=3.11.2",
+    "netcdf4>=1.7.5.1.post1",
+    "networkx>=3.7",
+    "numcodecs[pcodec]>=0.17.1",
+    "numpy>=2.5.5",
+    "openai>=3.57.0",
+    "pandas>=3.1.1",
+    "plotly>=7.1.0",
+    "python-dotenv>=1.2.4",
+    "pyyaml>=6.0.4",
+    "requests>=2.34.2",
+    "scikit-learn>=1.9.1",
+    "scipy>=1.18.1",
+    "seaborn>=0.13.2",
+    "tqdm>=4.70.1",
+    "umap-learn>=0.6.0",
+    "xarray>=2026.9.0",
+    "zarr>=3.4.2",
+]
+
+[dependency-groups]
+
+# Session 3 only (Whisper on your own CPU): `uv run --group whisper ...`.
+whisper = [
+    "faster-whisper>=1.2; platform_machine != 'ARM64'",
+    "av<16; platform_machine != 'ARM64'",  # av 16 breaks faster-whisper's decoding
+    "onnxruntime<1.24; sys_platform == 'darwin' and platform_machine == 'x86_64'",
+]
+
+[tool.uv]
+package = false
