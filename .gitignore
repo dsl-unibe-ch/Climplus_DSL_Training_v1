@@ -13,3 +13,4 @@ __pycache__
 08_LLM_Data_Processing/advanced/LLM Agents for Climate Data Facilitator.ipynb
 08_LLM_Data_Processing/beginner/offline_data/*.pdf
 08_LLM_Data_Processing/advanced/hot_days_bern.png
+10_Climate_data_formats/data/synthetic/generated/climate_data/s2_formats
